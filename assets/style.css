@@ -1,0 +1,101 @@
+/* Thème du TP : carte centrée, rouge pour vulnérable, bleu pour sécurisé. */
+:root {
+    --bleu: #2860ad;
+    --bleu-fonce: #204b89;
+    --rouge: #b83b45;
+}
+
+* { box-sizing: border-box; }
+
+body.page-login {
+    min-height: 100vh;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 16px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: linear-gradient(135deg, #254d86 0%, #315f9d 100%);
+}
+
+body.version-vulnerable {
+    background: linear-gradient(135deg, #8e2934 0%, #c44b55 100%);
+}
+
+.carte-login {
+    width: 100%;
+    max-width: 460px;
+    border: 0;
+    border-radius: 16px;
+    background: #fff;
+    overflow: hidden;
+    animation: apparition .45s ease-out;
+}
+
+.carte-login .card-body { padding: 42px 38px !important; }
+
+.logo-login {
+    width: 64px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: #fff;
+    background: var(--bleu);
+    box-shadow: 0 5px 14px rgba(0,0,0,.18);
+    font-size: 27px;
+}
+
+.version-vulnerable .logo-login { background: var(--rouge); }
+
+.form-label { font-size: .92rem; color: #343a40; }
+.input-group-text { background: #f5f6f8; color: #555; }
+.form-control:focus {
+    border-color: var(--bleu);
+    box-shadow: 0 0 0 .2rem rgba(40,96,173,.14);
+}
+
+.btn-principal {
+    color: #fff;
+    background: var(--bleu);
+    border-color: var(--bleu);
+    font-weight: 600;
+    transition: background .2s ease;
+}
+.btn-principal:hover, .btn-principal:focus {
+    color: #fff;
+    background: var(--bleu-fonce);
+    border-color: var(--bleu-fonce);
+}
+.version-vulnerable .btn-principal {
+    background: var(--rouge);
+    border-color: var(--rouge);
+}
+.version-vulnerable .btn-principal:hover {
+    background: #982f39;
+    border-color: #982f39;
+}
+
+.requete-sql {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    padding: 12px;
+    border: 1px solid #222;
+    border-radius: 5px;
+    background: #f7f7f7;
+    color: #292929;
+    font-size: .78rem;
+    margin: 0;
+}
+
+.invalid-feedback.d-block { display: block !important; }
+
+@keyframes apparition {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 480px) {
+    .carte-login .card-body { padding: 30px 22px !important; }
+}
